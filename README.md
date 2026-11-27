@@ -36,3 +36,7 @@ A developer originally reported a missing roster on the late-join path. This pro
 One approval starts a real Cloudflare Workflow. An isolated receiver records a fictional parcel in a SQLite Durable Object and deliberately returns HTTP 503 on the first attempt. The Workflow throws on this response, and the platform retries the step after its configured delay. In plain mode the second request creates another parcel. In keyed mode the Workflow sends the same approval key on both attempts and a unique database constraint makes the receiver reuse the original dispatch. The displayed Workflow status comes from the Workflows API. The parcel total and attempt history come from the receiver's independent ledger.
 
 Receipt links expire after one hour. The public endpoint caps starts at 120 per UTC day. No real inventory, addresses, email or payments are involved. The source download contains this project and its lockfile. [Cloudflare Workflow retries](https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/)
+
+## Licenses
+
+The experiment code is available under the [MIT license](LICENSE). The pages serve Barlow Condensed, DM Sans and IBM Plex Mono locally under the [SIL Open Font License](web/public/font-licenses.txt).

@@ -77,39 +77,46 @@ function decodeTrace(hash) {
   return { snapshot: checkedSnapshot(value.snapshot), environment: value.environment || '' };
 }
 
-function crew(name, missing = false) {
+function crew(name) {
   const person = document.createElement('div');
-  person.className = `crew${missing ? ' missing' : ''}`;
+  person.className = 'crew';
   person.dataset.name = name;
   const avatar = document.createElement('span');
   avatar.className = 'crew-avatar';
   avatar.setAttribute('aria-hidden', 'true');
-  // Fixed local illustration; all external data is inserted with textContent.
-  avatar.innerHTML = missing
-    ? '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="21" r="10" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M14 54v-8a18 18 0 0 1 36 0v8H14Z" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/></svg>'
-    : '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="20" r="11" fill="currentColor"/><path d="M13 54v-8a19 19 0 0 1 38 0v8H13Z" fill="currentColor"/><path d="M27 18h10M29 23h6" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M20 43h24" stroke="white" stroke-opacity=".3" stroke-width="2"/></svg>';
+  const mark = document.createElement('i');
+  mark.className = 'person-mark';
+  avatar.append(mark);
   const label = document.createElement('span');
   label.className = 'crew-name';
-  label.textContent = missing ? `${name} unseen` : name;
-  person.append(avatar, label);
+  label.textContent = name;
+  const state = document.createElement('span');
+  state.className = 'crew-state';
+  person.append(avatar, label, state);
   return person;
 }
 
 function renderView(name, view, frozen) {
   const container = $(`${name}-roster`);
-  container.replaceChildren();
   const roster = view.roster;
-  if (roster.length) {
-    for (const person of roster) container.append(crew(person));
-    if (name === 'bob' && roster.includes('Bob') && !roster.includes('Alice')) container.prepend(crew('Alice', true));
-  } else {
-    const empty = document.createElement('p');
-    empty.className = 'empty-roster';
-    empty.textContent = view.connected || frozen ? 'No named players visible' : 'Waiting for connection';
-    container.append(empty);
+  // Keep each person's place and DOM identity while observations change.
+  // An outlined mark is an explicitly absent observation, never a roster entry.
+  const names = ['Alice', 'Bob', ...roster.filter((person) => !['Alice', 'Bob'].includes(person))];
+  const existing = new Map([...container.querySelectorAll('.crew')].map((person) => [person.dataset.name, person]));
+  if (!existing.size) container.replaceChildren();
+  for (const [personName, person] of existing) {
+    if (!names.includes(personName)) person.remove();
+  }
+  for (const personName of names) {
+    const person = existing.get(personName) || crew(personName);
+    if (!person.isConnected) container.append(person);
+    const visible = roster.includes(personName);
+    person.classList.toggle('missing', !visible);
+    person.querySelector('.crew-state').textContent = visible ? 'Visible' : view.connected || frozen ? 'Not visible' : 'Waiting';
   }
   const status = $(`${name}-status`);
-  status.textContent = frozen ? 'Captured at window end' : view.connected ? 'Connected' : 'Not connected';
+  status.textContent = frozen ? 'Captured' : view.connected ? 'Connected' : 'Not connected';
+  status.title = frozen ? 'Roster captured at the end of the quiet window' : '';
   status.classList.toggle('connected', !frozen && view.connected);
   $(`${name}-count`).textContent = `${roster.length} visible`;
   $(`${name}-note`).textContent = view.note ? `Shared note: “${view.note}”` : 'Shared note not received yet.';

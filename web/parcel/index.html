@@ -3,65 +3,62 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f6f2e9" />
-    <title>Parcel retry lab • Dispatch desk</title>
+    <meta name="theme-color" content="#eee8db" />
+    <meta name="description" content="Approve one fictional parcel, then follow a real Cloudflare Workflow retry. Compare both receipts to see when a second dispatch is recorded." />
+    <title>One approval. How many parcels? · Parcel retry lab</title>
     <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../lab.css" />
     <link rel="stylesheet" href="./parcel.css" />
     <script type="module" src="./parcel-view.js"></script>
   </head>
-  <body>
-    <main>
-      <nav>
-        <strong>Dispatch desk</strong><a href="/">Presence experiment ↗</a>
-      </nav>
-      <header>
+  <body class="parcel-page">
+    <header class="lab-header"><nav class="lab-nav" aria-label="Experiments"><a class="lab-home" href="/"><span class="lab-glyph" aria-hidden="true"></span>Cloudflare experiments</a><div class="lab-links"><a href="/">Presence</a><a href="/parcel/" aria-current="page">Parcel</a><a href="https://github.com/stoicpickle/cloudflare-experiments">GitHub <span aria-hidden="true">↗</span></a></div></nav></header>
+    <main class="parcel-lab">
+      <header class="parcel-intro">
         <h1>One approval.<br />How many parcels?</h1>
-        <p>
-          A fictional dispatch is recorded. Its first acknowledgement fails.
-          Watch what happens when a real Cloudflare Workflow tries again.
-        </p>
+        <p>The receiver records a fictional dispatch, then its acknowledgement fails. A real Cloudflare Workflow retries. Does a second parcel leave the counter?</p>
       </header>
-      <section class="bench" aria-label="Dispatch experiment">
-        <div class="control">
+      <section class="dispatch-counter" aria-label="Dispatch experiment">
+        <div class="dispatch-control">
           <fieldset>
-            <legend>How should the receiver handle a retry?</legend>
-            <label
-              ><input type="radio" name="mode" value="plain" checked />Dispatch
-              again</label
-            >
-            <label
-              ><input type="radio" name="mode" value="keyed" />Reuse the
-              approval key</label
-            >
+            <legend>When the workflow retries…</legend>
+            <div class="mode-options">
+              <label><input type="radio" name="mode" value="plain" checked /><span>Dispatch again<small>Every attempt can create a parcel.</small></span></label>
+              <label><input type="radio" name="mode" value="keyed" /><span>Reuse the approval key<small>The receiver remembers this approval.</small></span></label>
+            </div>
           </fieldset>
-          <button type="button" id="approve">
-            Approve one parcel <span aria-hidden="true">→</span>
-          </button>
+          <button type="button" id="approve">Approve one parcel <span aria-hidden="true">↗</span></button>
+          <p class="control-note">Runs a real Workflow. All parcels are fictional.</p>
         </div>
-        <div class="receipt">
-          <div class="receipt-head">
-            <strong>Dispatch receipt</strong
-            ><span id="status" role="status">Ready to run</span>
+        <div class="dispatch-workspace">
+          <div class="dispatch-result">
+            <p class="run-source" id="run-source">Loading a recorded Cloudflare run</p>
+            <h2 id="result-heading"><span id="parcels">—</span> <span id="parcel-label">parcels recorded</span><span class="result-period">.</span></h2>
+            <figure class="parcel-display" aria-label="No parcel count available yet">
+              <div class="parcel-objects" id="parcel-objects" aria-hidden="true"></div>
+              <figcaption id="parcel-empty">Reading the dispatch receipt…</figcaption>
+            </figure>
+            <p id="outcome" aria-live="polite">The recorded result will appear here. You can also approve a new live run.</p>
           </div>
-          <div class="counts">
-            <div><b id="approved">0</b><small>approved</small></div>
-            <div><b id="attempts">0</b><small>delivery attempts</small></div>
-            <div><b id="parcels">0</b><small>parcels recorded</small></div>
-          </div>
-          <ol id="attempt-log">
-            <li>Approve a parcel to open the live ledger.</li>
-          </ol>
-          <p id="outcome" aria-live="polite"></p>
         </div>
+        <aside class="receipt" aria-labelledby="receipt-heading">
+          <div class="receipt-heading"><h2 id="receipt-heading">Dispatch<br />receipt</h2><span class="receipt-mark" aria-hidden="true">↗</span></div>
+          <p id="status" role="status">Reading recorded run</p>
+          <dl class="receipt-counts">
+            <div><dt>Parcels approved</dt><dd id="approved">—</dd></div>
+            <div><dt>Delivery attempts</dt><dd id="attempts">—</dd></div>
+          </dl>
+          <h3 class="events-heading">Receiver events</h3>
+          <ol id="attempt-log"><li class="log-empty">Waiting for the recorded receipt.</li></ol>
+          <p class="receipt-note" id="receipt-note">Each event reflects a receiver response, including the failed acknowledgement.</p>
+          <a id="share" hidden>Link to this receipt (1 hour) <span aria-hidden="true">↗</span></a>
+        </aside>
       </section>
-      <footer>
-        <span>Cloudflare Workflows · SQLite Durable Objects</span
-        ><a href="/demo.webm">Watch the 40-second demo</a
-        ><a href="https://github.com/stoicpickle/cloudflare-experiments">Source on GitHub</a
-        ><a href="/presence-lab-source.tar.gz" download>Download source code</a
-        ><a id="share" hidden>Link to this receipt (1 hour) ↗</a>
+      <footer class="parcel-footer">
+        <span>Cloudflare Workflows + SQLite Durable Objects</span>
+        <div><a href="/demo.webm">Watch the 40-second demo</a><a href="https://github.com/stoicpickle/cloudflare-experiments">Source on GitHub</a><a href="/presence-lab-source.tar.gz" download>Download source code</a></div>
       </footer>
-      <noscript>Enable JavaScript to run a dispatch.</noscript>
+      <noscript>Enable JavaScript to view a receipt or approve a live dispatch.</noscript>
     </main>
   </body>
 </html>

@@ -1,0 +1,88 @@
+@import "@fontsource/barlow-condensed/latin-600.css";
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "@fontsource-variable/dm-sans/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+
+:root {
+  --lab-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --lab-body: "DM Sans Variable", Arial, sans-serif;
+  --lab-mono: "IBM Plex Mono", Consolas, monospace;
+  --lab-gutter: clamp(1rem, 0.35rem + 2.6vw, 3rem);
+  --lab-content-width: min(100% - 2 * var(--lab-gutter), 83rem);
+}
+
+.lab-header {
+  color: oklch(96% 0.01 276);
+  background: oklch(18% 0.025 275);
+  border-block-end: 1px solid oklch(34% 0.025 275);
+  font: 500 0.875rem/1.15 var(--lab-body);
+}
+
+.lab-nav {
+  box-sizing: border-box;
+  inline-size: var(--lab-content-width);
+  min-block-size: 3.5rem;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(0.75rem, 3vw, 2.5rem);
+}
+
+.lab-header a {
+  min-block-size: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lab-header .lab-home {
+  margin-inline-end: auto;
+  gap: 0.55rem;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+}
+.lab-glyph {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.13rem;
+  transform: skewY(-13deg);
+}
+.lab-glyph::before, .lab-glyph::after {
+  content: "";
+  background: oklch(80% 0.12 65);
+}
+.lab-glyph::before { margin-block-end: 24%; }
+.lab-glyph::after { margin-block-start: 24%; }
+
+.lab-header .lab-links {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(0.8rem, 2.7vw, 2.2rem);
+  color: oklch(83% 0.014 275);
+  font-size: 0.825rem;
+}
+.lab-links a { gap: 0.2em; }
+.lab-links a[aria-current="page"] {
+  color: white;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.42em;
+}
+.lab-header a:focus-visible {
+  outline: 2px solid oklch(86% 0.12 75);
+  outline-offset: 2px;
+}
+.lab-header a:active { color: oklch(88% 0.10 75); }
+@media (hover: hover) and (pointer: fine) {
+  .lab-header a:hover { color: oklch(91% 0.08 75); }
+}
+@media (max-width: 27rem) {
+  .lab-header .lab-home { font-size: 0.82rem; }
+  .lab-header .lab-links { font-size: 0.76rem; }
+  .lab-glyph { inline-size: 0.92rem; block-size: 0.92rem; }
+}

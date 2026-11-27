@@ -22,7 +22,30 @@ page.on('pageerror', (error) => errors.push(error.message));
 const started = Date.now();
 const wait = (ms) => page.waitForTimeout(ms);
 const observations = {};
+async function recordDispatch(mode, expectedParcels) {
+  await page.locator(`input[value="${mode}"]`).check();
+  await wait(750);
+  await page.locator('#approve').click();
+  await page.waitForFunction(() => document.querySelector('#status').textContent === 'Workflow complete' && !document.querySelector('#approve').disabled, undefined, { timeout: 45000 });
+  assert.equal(await page.locator('#parcels').textContent(), expectedParcels);
+  await page.locator('.dispatch-result').evaluate(element => element.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  await wait(850);
+  await page.screenshot({ path: resolve('evidence/demo-' + mode + '.png') });
+  observations[mode] = {
+    status: await page.locator('#status').textContent(),
+    outcome: await page.locator('#outcome').textContent(),
+    receipt: await page.locator('#attempt-log').textContent(),
+    runId: new URL(page.url()).hash.slice(1),
+  };
+  await wait(3200);
+}
 try {
+  await page.goto(`${origin}/parcel/`, { waitUntil: 'networkidle' });
+  await page.getByText('Recorded on Cloudflare', { exact: true }).waitFor();
+  await wait(2250);
+  await recordDispatch('plain', '2');
+  await recordDispatch('keyed', '1');
+
   await page.goto(origin, { waitUntil: 'networkidle' });
   await wait(2000);
   await page.locator('input[value="before"]').check();
@@ -31,7 +54,7 @@ try {
   await page.locator('#run-test').hover();
   await wait(400);
   await page.locator('#run-test').click();
-  await page.waitForFunction(() => !document.querySelector('#run-test').disabled, { timeout: 20000 });
+  await page.waitForFunction(() => !document.querySelector('#run-test').disabled, undefined, { timeout: 30000 });
   assert.equal(await page.locator('#copy-trace').isDisabled(), false, 'Presence run must complete.');
   observations.presence = {
     heading: await page.locator('#result-heading').textContent(),
@@ -40,30 +63,7 @@ try {
     bob: await page.locator('#bob-roster').textContent(),
   };
   await page.screenshot({ path: resolve('evidence/demo-presence.png') });
-  await wait(4200);
-
-  await page.goto(`${origin}/parcel/`, { waitUntil: 'networkidle' });
-  await wait(2800);
-  await page.locator('input[value="plain"]').check();
-  await page.locator('#approve').hover();
-  await wait(500);
-  await page.locator('#approve').click();
-  await page.waitForFunction(() => document.querySelector('#status').textContent === 'Workflow complete', { timeout: 20000 });
-  assert.equal(await page.locator('#parcels').textContent(), '2', 'Plain retry must record two parcels.');
-  observations.plain = { status: await page.locator('#status').textContent(), outcome: await page.locator('#outcome').textContent(), receipt: await page.locator('#attempt-log').textContent(), runId: new URL(page.url()).hash.slice(1) };
-  await page.screenshot({ path: resolve('evidence/demo-plain.png') });
-  await wait(5000);
-
-  await page.locator('input[value="keyed"]').check();
-  await wait(1500);
-  await page.locator('#approve').hover();
-  await wait(400);
-  await page.locator('#approve').click();
-  await page.waitForFunction(() => document.querySelector('#status').textContent === 'Workflow complete' && !document.querySelector('#approve').disabled, { timeout: 20000 });
-  assert.equal(await page.locator('#parcels').textContent(), '1', 'Keyed retry must record one parcel.');
-  observations.keyed = { status: await page.locator('#status').textContent(), outcome: await page.locator('#outcome').textContent(), receipt: await page.locator('#attempt-log').textContent(), runId: new URL(page.url()).hash.slice(1) };
-  await page.screenshot({ path: resolve('evidence/demo-keyed.png') });
-  await wait(Math.max(6000, 39000 - (Date.now() - started)));
+  await wait(Math.max(3500, 39000 - (Date.now() - started)));
   assert.deepEqual(errors, []);
   await writeFile(resolve('evidence/demo-observations.json'), JSON.stringify({ origin, capturedAt: new Date().toISOString(), durationMs: Date.now() - started, ...observations, pageErrors: errors }, null, 2));
 } finally {
