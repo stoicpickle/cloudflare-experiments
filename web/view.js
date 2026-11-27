@@ -156,7 +156,7 @@ function render(snapshot) {
   const seconds = snapshot.windowMs / 1000;
   const duration = seconds === 5 ? 'five' : seconds === 40 ? 'forty' : String(seconds);
   $('window-premise').textContent = `A ${duration}-second quiet window.`;
-  $('window-method').textContent = `We watch Bob’s roster for ${duration} seconds without changing Alice’s state. Then Alice makes a fresh update, so we can distinguish a missed initial presence from an ongoing connection problem. Live tests use a fresh five-second window.`;
+  $('window-method').textContent = `We watch Bob’s roster for ${duration} seconds while Alice stays idle. Then Alice sends a fresh update so we can check that Bob still receives it.`;
   elements.elapsed.replaceChildren(document.createTextNode((snapshot.elapsedMs / 1000).toFixed(1)), Object.assign(document.createElement('span'), { textContent: 's' }));
   elements.progress.setAttribute('aria-valuemax', String(snapshot.windowMs));
   elements.progress.setAttribute('aria-valuenow', String(Math.min(snapshot.elapsedMs, snapshot.windowMs)));

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#121019" />
-    <meta name="description" content="A Cloudflare Durable Object hosts a room for two players. Watch what Bob’s client sees when he joins a room where Alice is already present." />
+    <meta name="description" content="Test a late join in a multiplayer lobby on Cloudflare. Compare each client’s shared note and player list, then share the trace." />
     <title>Can Bob see Alice? · Presence Lab</title>
     <link rel="stylesheet" href="./lab.css" />
     <link rel="stylesheet" href="./style.css" />
@@ -17,7 +17,7 @@
         <section class="intro" aria-labelledby="page-title">
           <div class="intro-copy">
             <h1 id="page-title">Can Bob see Alice?</h1>
-            <p class="lede">A Cloudflare Durable Object hosts the room and relays player updates. When Bob joins, watch for Alice’s name before she sends another update.</p>
+            <p class="lede">A Cloudflare Durable Object can host a multiplayer lobby. Change when Alice announces she’s there, then check Bob’s screen. Can he read her note? Does he see her in the player list?</p>
           </div>
           <div class="premise"><p>Presence Lab <span aria-hidden="true">/</span> Yjs awareness</p><p id="window-premise">A five-second quiet window.</p></div>
         </section>
@@ -61,7 +61,18 @@
         </section>
 
         <section class="below-desk" aria-label="Experiment details">
-          <aside class="reading-note"><h2>What are we looking for?</h2><p>A late arrival should know who is already in the room, even when those players are standing still.</p><p id="window-method">We watch Bob’s roster for five seconds without changing Alice’s state. Then Alice makes a fresh update, so we can distinguish a missed initial presence from an ongoing connection problem.</p><div class="measurement-key"><span><i class="key-mark quiet" aria-hidden="true"></i>Quiet window</span><span><i class="key-mark active" aria-hidden="true"></i>Fresh state update</span></div><details><summary>Method &amp; versions</summary><div class="method-content"><p>Alice connects first. A Cloudflare Worker routes both players’ WebSocket connections to the same Durable Object. Inside that room, the Yjs awareness protocol carries their names. Each panel shows the list its own client sees. A shared link replays a recorded run.</p><p id="environment">Version metadata will load with the recorded trace.</p><p><a href="https://developers.cloudflare.com/durable-objects/">Cloudflare Durable Objects</a><br /><a href="https://docs.yjs.dev/api/about-awareness">Yjs awareness protocol</a></p></div></details></aside>
+          <aside class="reading-note">
+            <h2>Testing who shows up in a shared room</h2>
+            <p>A PartyKit developer reported that the last person to open a shared editor could read the document, yet the other people’s avatars were missing. In our three recorded Cloudflare runs where Alice announced herself before Bob joined, he saw her by the time his document synced. <a href="https://github.com/cloudflare/partykit/issues/420">Read the developer’s report</a> · <a href="/cloudflare-runs.json">Inspect the runs</a></p>
+            <p>Use the same test for a game lobby or collaborative editor you build. Leave one person idle, join as a second person, and check both the shared content and the list of people. Here, <strong>Copy run link</strong> lets a teammate inspect exactly what each client saw. <a href="https://github.com/stoicpickle/cloudflare-experiments/blob/main/src/experiment.js">See how the test works</a></p>
+            <div class="measurement-key"><span><i class="key-mark quiet" aria-hidden="true"></i>Quiet window</span><span><i class="key-mark active" aria-hidden="true"></i>Fresh state update</span></div>
+            <details><summary>Method &amp; versions</summary><div class="method-content">
+              <p>Alice connects first. A Cloudflare Worker routes both players’ WebSocket connections to the same Durable Object. Inside that room, the Yjs awareness protocol carries their names. Each panel shows the list its own client sees.</p>
+              <p id="window-method">We watch Bob’s roster for five seconds while Alice stays idle. Then Alice sends a fresh update so we can check that Bob still receives it.</p>
+              <p id="environment">Version metadata will load with the recorded trace.</p>
+              <p><a href="https://developers.cloudflare.com/durable-objects/">Cloudflare Durable Objects</a><br /><a href="https://docs.yjs.dev/api/about-awareness">Yjs awareness protocol</a></p>
+            </div></details>
+          </aside>
         </section>
       </main>
       <footer class="page-footer"><a href="/parcel/">Parcel retry experiment</a><a href="/demo.webm">Watch the 40-second demo</a><a href="/cloudflare-runs.json">Cloudflare measurements</a><a href="https://github.com/stoicpickle/cloudflare-experiments">Source on GitHub</a><a href="/presence-lab-source.tar.gz" download>Download source code</a><p id="room-id">No room opened</p><a href="https://github.com/cloudflare/partykit/issues/420">Original developer report</a></footer>

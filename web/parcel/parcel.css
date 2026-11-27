@@ -94,6 +94,14 @@
 .parcel-display:has(.parcel-objects img) #parcel-empty { display: none; }
 #parcel-empty { max-inline-size: 26rem; justify-self: center; padding: 1.5rem; text-align: center; color: var(--parcel-muted); font-size: 0.95rem; }
 #outcome { max-inline-size: 42rem; min-block-size: 1.5em; font-size: 0.98rem; }
+.dispatch-application {
+  max-inline-size: 62ch;
+  margin-block-end: var(--parcel-space);
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--parcel-rule);
+}
+.dispatch-application h2 { font: 600 1.6rem/1.1 var(--lab-display); }
+.dispatch-application p { margin-block-start: 0.65rem; font-size: 0.875rem; }
 .dispatch-control {
   flex: 1 0 100%;
   display: flex;
