@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7f8" />
+    <meta name="description" content="Two clients, one co-op room. Measure what a late arrival can actually see with Cloudflare Yjs awareness." />
+    <title>Presence Lab — who knows you’re here?</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#experiment">Skip to experiment</a>
+    <div class="page-shell">
+      <header class="masthead">
+        <a class="wordmark" href="/" aria-label="Presence Lab home"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span>Presence Lab</a>
+        <span class="stack-label">Cloudflare <span aria-hidden="true">/</span> Yjs awareness</span>
+      </header>
+
+      <main id="experiment">
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <h1 id="page-title">Who knows you’re here?</h1>
+            <p class="lede">Alice joins a co-op room. Bob arrives later.<br class="wide-break" /> Does Bob see the player who’s already there?</p>
+          </div>
+          <div class="premise"><span class="mini-room" aria-hidden="true"><i>A</i><span></span><i>B</i></span><p>One room. Two real clients.<br /> <span id="window-premise">A five-second quiet window.</span></p></div>
+        </section>
+
+        <section class="experiment-desk" aria-label="Room awareness experiment">
+          <div class="experiment-controls">
+            <fieldset class="order-selector">
+              <legend>When does Alice announce her presence?</legend>
+              <div class="order-options">
+                <label><input type="radio" name="order" value="before" checked /><span><strong>Before Bob joins</strong><small>The late-arrival test</small></span></label>
+                <label><input type="radio" name="order" value="after" /><span><strong>After Bob joins</strong><small>The control</small></span></label>
+              </div>
+            </fieldset>
+            <button id="run-test" class="button primary" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4 9 6-9 6V4Z" fill="currentColor" /></svg><span>Run live test</span></button>
+          </div>
+
+          <div class="run-strip">
+            <div class="run-origin"><span id="origin-dot" class="signal-dot" aria-hidden="true"></span><strong id="run-origin">Loading recorded run</strong><span id="run-label">No connection opened</span></div>
+            <div class="run-clock"><span id="phase-label">Preparing the desk</span><time id="elapsed">0.0<span>s</span></time></div>
+          </div>
+          <div class="observation-progress" role="progressbar" aria-label="Quiet observation window" aria-valuemin="0" aria-valuemax="5000" aria-valuenow="0"><span id="progress-fill"></span></div>
+
+          <div class="station-grid">
+            <article class="station alice" aria-labelledby="alice-heading">
+              <header class="station-header"><div class="station-identity"><span class="station-letter" aria-hidden="true">A</span><div><h2 id="alice-heading">Alice’s view</h2><p>First to join</p></div></div><span id="alice-status" class="connection-status">Not connected</span></header>
+              <div class="room-scene" aria-label="People visible to Alice"><div class="room-cross cross-one" aria-hidden="true"></div><div class="room-cross cross-two" aria-hidden="true"></div><div id="alice-roster" class="roster"><p class="empty-roster">Waiting for a measured run</p></div></div>
+              <footer class="station-footer"><span class="view-caption">People Alice can see</span><strong id="alice-count">—</strong><p id="alice-note">Her view will appear here.</p></footer>
+            </article>
+            <article class="station bob" aria-labelledby="bob-heading">
+              <header class="station-header"><div class="station-identity"><span class="station-letter" aria-hidden="true">B</span><div><h2 id="bob-heading">Bob’s view</h2><p>Late arrival</p></div></div><span id="bob-status" class="connection-status">Not connected</span></header>
+              <div class="room-scene" aria-label="People visible to Bob"><div class="room-cross cross-one" aria-hidden="true"></div><div class="room-cross cross-two" aria-hidden="true"></div><div id="bob-roster" class="roster"><p class="empty-roster">Waiting for a measured run</p></div></div>
+              <footer class="station-footer"><span class="view-caption">People Bob can see</span><strong id="bob-count">—</strong><p id="bob-note">His view will appear here.</p></footer>
+            </article>
+          </div>
+
+          <div class="result-row" aria-live="polite" aria-atomic="true"><span id="result-symbol" class="result-symbol" aria-hidden="true">·</span><div><p id="result-kicker" class="result-kicker">Observation</p><h2 id="result-heading">Waiting for a measured run.</h2><p id="result-detail">Start a live test to watch the two clients join.</p></div><button id="copy-trace" class="button secondary" type="button" disabled><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 7h9v10H7V7Z" stroke="currentColor" stroke-width="1.5"/><path d="M4 13H3V3h9v1" stroke="currentColor" stroke-width="1.5"/></svg><span>Copy run link</span></button></div>
+          <p id="error-message" class="error-message" role="alert" hidden></p>
+          <p id="copy-status" class="copy-status" role="status"></p>
+        </section>
+
+        <section class="below-desk" aria-label="Experiment details">
+          <div class="log-section"><div class="section-heading"><h2>Room log</h2><span id="event-count">0 events</span></div><ol id="event-log" class="event-log"><li class="log-empty">The measured sequence will appear here.</li></ol></div>
+          <aside class="reading-note"><h2>What are we looking for?</h2><p>A late arrival should know who is already in the room, even when those players are standing still.</p><p id="window-method">We watch Bob’s roster for five seconds without changing Alice’s state. Then Alice makes a fresh update, so we can distinguish a missed initial presence from an ongoing connection problem.</p><div class="measurement-key"><span><i class="key-mark quiet" aria-hidden="true"></i>Quiet window</span><span><i class="key-mark active" aria-hidden="true"></i>Fresh state update</span></div><details><summary>Method &amp; versions</summary><div class="method-content"><p>Alice always connects first. Both clients share a fresh room for each live test. Rosters and timings come from client observations; a shared link is a captured trace, not a new connection.</p><p id="environment">Version metadata will load with the recorded trace.</p><p><a href="https://developers.cloudflare.com/durable-objects/">Cloudflare Durable Objects</a><br /><a href="https://docs.yjs.dev/api/about-awareness">Yjs awareness protocol</a></p></div></details></aside>
+        </section>
+      </main>
+      <footer class="page-footer"><a href="/parcel/">Parcel retry experiment</a><a href="/demo.webm">Watch the 40-second demo</a><a href="/cloudflare-runs.json">Cloudflare measurements</a><a href="/presence-lab-source.tar.gz" download>Download source code</a><p id="room-id">No room opened</p><a href="https://github.com/cloudflare/partykit/issues/420">Original developer report</a></footer>
+    </div>
+    <noscript><p class="noscript">Enable JavaScript to view measured traces and run the experiment.</p></noscript>
+    <script type="module" src="./view.js"></script>
+  </body>
+</html>

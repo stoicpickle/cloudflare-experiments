@@ -1,0 +1,33 @@
+{
+  "name": "presence-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build && node scripts/package-source.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "measure": "node scripts/measure.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "lib0": "0.2.120",
+    "partyserver": "0.5.10",
+    "y-partyserver": "2.2.0",
+    "y-protocols": "1.0.7",
+    "yjs": "13.6.33"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261125.1",
+    "playwright": "1.65.1",
+    "vite": "8.4.0",
+    "wrangler": "4.168.0",
+    "ws": "8.23.0"
+  },
+  "overrides": {
+    "y-partyserver": {
+      "@cloudflare/workers-types": "5.20261125.1"
+    }
+  },
+  "license": "MIT"
+}

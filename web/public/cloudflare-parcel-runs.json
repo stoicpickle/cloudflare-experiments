@@ -1,0 +1,52 @@
+{
+  "origin": "https://presence-lab.russwonsley.workers.dev",
+  "capturedAt": "2026-11-27T01:01:56.8304989Z",
+  "runs": [
+    {
+      "id": "1004cb37-f9d6-477a-b021-9ffdc76ecc06",
+      "mode": "plain",
+      "status": "complete",
+      "receipts": [
+        {
+          "attempt": 1,
+          "parcel": "Fictional parcel approval",
+          "committed": true,
+          "response": 503,
+          "appliedKey": false
+        },
+        {
+          "attempt": 2,
+          "parcel": "Fictional parcel approval",
+          "committed": true,
+          "response": 200,
+          "appliedKey": false
+        }
+      ],
+      "parcels": 2,
+      "attempts": 2
+    },
+    {
+      "id": "51e215b8-8864-4eac-94cf-26efed6846a8",
+      "mode": "keyed",
+      "status": "complete",
+      "receipts": [
+        {
+          "attempt": 1,
+          "parcel": "Fictional parcel approval",
+          "committed": true,
+          "response": 503,
+          "appliedKey": true
+        },
+        {
+          "attempt": 2,
+          "parcel": "Fictional parcel approval",
+          "committed": false,
+          "response": 200,
+          "appliedKey": true
+        }
+      ],
+      "parcels": 1,
+      "attempts": 2
+    }
+  ]
+}

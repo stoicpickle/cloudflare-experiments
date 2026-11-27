@@ -1,0 +1,613 @@
+{
+  "label": "Measured Cloudflare baseline — six Chromium trials, 40-second idle windows",
+  "environment": {
+    "yPartyserver": "2.2.0",
+    "partyserver": "0.5.10",
+    "runtime": "Cloudflare Workers",
+    "browser": "158.0.8127.37",
+    "host": "https://presence-lab.russwonsley.workers.dev",
+    "measuredAt": "2026-11-27T01:01:11.871Z"
+  },
+  "runs": [
+    {
+      "order": "before",
+      "phase": "complete",
+      "elapsedMs": 40002,
+      "windowMs": 40000,
+      "room": "run-5aa7a3ab-c08d-4a24-9099-df27bff9ef08",
+      "alice": {
+        "connected": true,
+        "note": "Radio checked — Alice",
+        "roster": [
+          "Alice",
+          "Bob"
+        ]
+      },
+      "bob": {
+        "connected": true,
+        "note": "Radio checked — Alice",
+        "roster": [
+          "Alice",
+          "Bob"
+        ]
+      },
+      "firstSeenMs": 0,
+      "idleSeen": true,
+      "afterChangeSeen": true,
+      "idleViews": {
+        "alice": {
+          "connected": true,
+          "note": "Radio checked — Alice",
+          "roster": [
+            "Alice",
+            "Bob"
+          ]
+        },
+        "bob": {
+          "connected": true,
+          "note": "Radio checked — Alice",
+          "roster": [
+            "Alice",
+            "Bob"
+          ]
+        }
+      },
+      "connectionsClosed": true,
+      "events": [
+        {
+          "t": 0,
+          "text": "Opening Alice first, with cross-tab BroadcastChannel disabled."
+        },
+        {
+          "t": 483,
+          "text": "Alice connected and document synced."
+        },
+        {
+          "t": 540,
+          "text": "Server acknowledged the shared note before Bob joins."
+        },
+        {
+          "t": 596,
+          "text": "Server acknowledged Alice's initial awareness (client 1271345605, clock 2)."
+        },
+        {
+          "t": 596,
+          "text": "Opening Bob second."
+        },
+        {
+          "t": 836,
+          "text": "Bob already had Alice awareness at document sync (0 ms)."
+        },
+        {
+          "t": 836,
+          "text": "Bob document synced; awareness observation clock started."
+        },
+        {
+          "t": 845,
+          "text": "Bob received the shared note independently of awareness."
+        },
+        {
+          "t": 845,
+          "text": "Observing until 40000 ms after Bob's document sync without another Alice presence change."
+        },
+        {
+          "t": 40838,
+          "text": "Alice was visible to Bob by the end of the idle window."
+        },
+        {
+          "t": 40838,
+          "text": "Changing Alice activity from listening to transmitting on the same socket."
+        },
+        {
+          "t": 40893,
+          "text": "Server acknowledged Alice's changed awareness (client 1271345605, clock 3)."
+        },
+        {
+          "t": 40893,
+          "text": "Bob received Alice’s actual presence change without reconnecting."
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "order": "after",
+      "phase": "complete",
+      "elapsedMs": 40001,
+      "windowMs": 40000,
+      "room": "run-7f6b1ace-c89a-45ed-b524-bd233f1f9e3a",
+      "alice": {
+        "connected": true,
+        "note": "Radio checked — Alice",
+        "roster": [
+          "Alice",
+          "Bob"
+        ]
+      },
+      "bob": {
+        "connected": true,
+        "note": "Radio checked — Alice",
+        "roster": [
+          "Alice",
+          "Bob"
+        ]
+      },
+      "firstSeenMs": 61,
+      "idleSeen": true,
+      "afterChangeSeen": true,
+      "idleViews": {
+        "alice": {
+          "connected": true,
+          "note": "Radio checked — Alice",
+          "roster": [
+            "Alice",
+            "Bob"
+          ]
+        },
+        "bob": {
+          "connected": true,
+          "note": "Radio checked — Alice",
+          "roster": [
+            "Alice",
+            "Bob"
+          ]
+        }
+      },
+      "connectionsClosed": true,
+      "events": [
+        {
+          "t": 0,
+          "text": "Opening Alice first, with cross-tab BroadcastChannel disabled."
+        },
+        {
+          "t": 337,
+          "text": "Alice connected and document synced."
+        },
+        {
+          "t": 391,
+          "text": "Server acknowledged the shared note before Bob joins."
+        },
+        {
+          "t": 391,
+          "text": "Opening Bob second."
+        },
+        {
+          "t": 630,
+          "text": "Bob document synced; awareness observation clock started."
+        },
+        {
+          "t": 634,
+          "text": "Bob received the shared note independently of awareness."
+        },
+        {
+          "t": 690,
+          "text": "Bob first saw Alice (61 ms after document sync)."
+        },
+        {
+          "t": 696,
+          "text": "Server acknowledged Alice's initial awareness (client 1985127200, clock 2)."
+        },
+        {
+          "t": 696,
+          "text": "Observing until 40000 ms after Bob's document sync without another Alice presence change."
+        },
+        {
+          "t": 40630,
+          "text": "Alice was visible to Bob by the end of the idle window."
+        },
+        {
+          "t": 40630,
+          "text": "Changing Alice activity from listening to transmitting on the same socket."
+        },
+        {
+          "t": 40675,
+          "text": "Server acknowledged Alice's changed awareness (client 1985127200, clock 3)."
+        },
+        {
+          "t": 40675,
+          "text": "Bob received Alice’s actual presence change without reconnecting."
+        }
+      ],
+      "trial": 1
+    },
+    {
+      "order": "before",
+      "phase": "complete",
+      "elapsedMs": 40005,
+      "windowMs": 40000,
+      "room": "run-aa263209-5d6b-41e2-931e-b6033156f1d5",
+      "alice": {
+        "connected": true,
+        "note": "Radio checked — Alice",
+        "roster": [
+          "Alice",
+          "Bob"
+        ]
+      },
+      "bob": {
+        "connected": true,
+        "note": "Radio checked — Alice",
+        "roster": [
+          "Alice",
+          "Bob"
+        ]
+      },
+      "firstSeenMs": 0,
+      "idleSeen": true,
+      "afterChangeSeen": true,
+      "idleViews": {
+        "alice": {
+          "connected": true,
+          "note": "Radio checked — Alice",
+          "roster": [
+            "Alice",
+            "Bob"
+          ]
+        },
+        "bob": {
+          "connected": true,
+          "note": "Radio checked — Alice",
+          "roster": [
+            "Alice",
+            "Bob"
+          ]
+        }
+      },
+      "connectionsClosed": true,
+      "events": [
+        {
+          "t": 0,
+          "text": "Opening Alice first, with cross-tab BroadcastChannel disabled."
+        },
+        {
+          "t": 657,
+          "text": "Alice connected and document synced."
+        },
+        {
+          "t": 723,
+          "text": "Server acknowledged the shared note before Bob joins."
+        },
+        {
+          "t": 786,
+          "text": "Server acknowledged Alice's initial awareness (client 1400446195, clock 2)."
+        },
+        {
+          "t": 786,
+          "text": "Opening Bob second."
+        },
+        {
+          "t": 1040,
+          "text": "Bob already had Alice awareness at document sync (0 ms)."
+        },
+        {
+          "t": 1040,
+          "text": "Bob document synced; awareness observation clock started."
+        },
+        {
+          "t": 1046,
+          "text": "Bob received the shared note independently of awareness."
+        },
+        {
+          "t": 1046,
+          "text": "Observing until 40000 ms after Bob's document sync without another Alice presence change."
+        },
+        {
+          "t": 41044,
+          "text": "Alice was visible to Bob by the end of the idle window."
+        },
+        {
+          "t": 41044,
+          "text": "Changing Alice activity from listening to transmitting on the same socket."
+        },
+        {
+          "t": 41099,
+          "text": "Server acknowledged Alice's changed awareness (client 1400446195, clock 3)."
+        },
+        {
+          "t": 41099,
+          "text": "Bob received Alice’s actual presence change without reconnecting."
+        }
+      ],
+      "trial": 2
+    },
+    {
+      "order": "after",
+      "phase": "complete",
+      "elapsedMs": 40009,
+      "windowMs": 40000,
+      "room": "run-69efeed9-dfe4-4c63-9d4c-71844a7cbc4e",
+      "alice": {
+        "connected": true,
+        "note": "Radio checked — Alice",
+        "roster": [
+          "Alice",
+          "Bob"
+        ]
+      },
+      "bob": {
+        "connected": true,
+        "note": "Radio checked — Alice",
+        "roster": [
+          "Alice",
+          "Bob"
+        ]
+      },
+      "firstSeenMs": 50,
+      "idleSeen": true,
+      "afterChangeSeen": true,
+      "idleViews": {
+        "alice": {
+          "connected": true,
+          "note": "Radio checked — Alice",
+          "roster": [
+            "Alice",
+            "Bob"
+          ]
+        },
+        "bob": {
+          "connected": true,
+          "note": "Radio checked — Alice",
+          "roster": [
+            "Alice",
+            "Bob"
+          ]
+        }
+      },
+      "connectionsClosed": true,
+      "events": [
+        {
+          "t": 0,
+          "text": "Opening Alice first, with cross-tab BroadcastChannel disabled."
+        },
+        {
+          "t": 585,
+          "text": "Alice connected and document synced."
+        },
+        {
+          "t": 642,
+          "text": "Server acknowledged the shared note before Bob joins."
+        },
+        {
+          "t": 642,
+          "text": "Opening Bob second."
+        },
+        {
+          "t": 886,
+          "text": "Bob document synced; awareness observation clock started."
+        },
+        {
+          "t": 889,
+          "text": "Bob received the shared note independently of awareness."
+        },
+        {
+          "t": 936,
+          "text": "Bob first saw Alice (50 ms after document sync)."
+        },
+        {
+          "t": 942,
+          "text": "Server acknowledged Alice's initial awareness (client 2852289758, clock 2)."
+        },
+        {
+          "t": 942,
+          "text": "Observing until 40000 ms after Bob's document sync without another Alice presence change."
+        },
+        {
+          "t": 40896,
+          "text": "Alice was visible to Bob by the end of the idle window."
+        },
+        {
+          "t": 40896,
+          "text": "Changing Alice activity from listening to transmitting on the same socket."
+        },
+        {
+          "t": 40951,
+          "text": "Server acknowledged Alice's changed awareness (client 2852289758, clock 3)."
+        },
+        {
+          "t": 40951,
+          "text": "Bob received Alice’s actual presence change without reconnecting."
+        }
+      ],
+      "trial": 2
+    },
+    {
+      "order": "before",
+      "phase": "complete",
+      "elapsedMs": 40004,
+      "windowMs": 40000,
+      "room": "run-a38f7a07-7994-4e82-a1c6-b316af53f2f2",
+      "alice": {
+        "connected": true,
+        "note": "Radio checked — Alice",
+        "roster": [
+          "Alice",
+          "Bob"
+        ]
+      },
+      "bob": {
+        "connected": true,
+        "note": "Radio checked — Alice",
+        "roster": [
+          "Alice",
+          "Bob"
+        ]
+      },
+      "firstSeenMs": 0,
+      "idleSeen": true,
+      "afterChangeSeen": true,
+      "idleViews": {
+        "alice": {
+          "connected": true,
+          "note": "Radio checked — Alice",
+          "roster": [
+            "Alice",
+            "Bob"
+          ]
+        },
+        "bob": {
+          "connected": true,
+          "note": "Radio checked — Alice",
+          "roster": [
+            "Alice",
+            "Bob"
+          ]
+        }
+      },
+      "connectionsClosed": true,
+      "events": [
+        {
+          "t": 0,
+          "text": "Opening Alice first, with cross-tab BroadcastChannel disabled."
+        },
+        {
+          "t": 528,
+          "text": "Alice connected and document synced."
+        },
+        {
+          "t": 594,
+          "text": "Server acknowledged the shared note before Bob joins."
+        },
+        {
+          "t": 648,
+          "text": "Server acknowledged Alice's initial awareness (client 4147208452, clock 2)."
+        },
+        {
+          "t": 648,
+          "text": "Opening Bob second."
+        },
+        {
+          "t": 848,
+          "text": "Bob already had Alice awareness at document sync (0 ms)."
+        },
+        {
+          "t": 848,
+          "text": "Bob document synced; awareness observation clock started."
+        },
+        {
+          "t": 855,
+          "text": "Bob received the shared note independently of awareness."
+        },
+        {
+          "t": 855,
+          "text": "Observing until 40000 ms after Bob's document sync without another Alice presence change."
+        },
+        {
+          "t": 40852,
+          "text": "Alice was visible to Bob by the end of the idle window."
+        },
+        {
+          "t": 40852,
+          "text": "Changing Alice activity from listening to transmitting on the same socket."
+        },
+        {
+          "t": 40906,
+          "text": "Server acknowledged Alice's changed awareness (client 4147208452, clock 3)."
+        },
+        {
+          "t": 40906,
+          "text": "Bob received Alice’s actual presence change without reconnecting."
+        }
+      ],
+      "trial": 3
+    },
+    {
+      "order": "after",
+      "phase": "complete",
+      "elapsedMs": 40003,
+      "windowMs": 40000,
+      "room": "run-8a3e4bd7-597a-4b14-9a42-aebc1c04e2ce",
+      "alice": {
+        "connected": true,
+        "note": "Radio checked — Alice",
+        "roster": [
+          "Alice",
+          "Bob"
+        ]
+      },
+      "bob": {
+        "connected": true,
+        "note": "Radio checked — Alice",
+        "roster": [
+          "Alice",
+          "Bob"
+        ]
+      },
+      "firstSeenMs": 65,
+      "idleSeen": true,
+      "afterChangeSeen": true,
+      "idleViews": {
+        "alice": {
+          "connected": true,
+          "note": "Radio checked — Alice",
+          "roster": [
+            "Alice",
+            "Bob"
+          ]
+        },
+        "bob": {
+          "connected": true,
+          "note": "Radio checked — Alice",
+          "roster": [
+            "Alice",
+            "Bob"
+          ]
+        }
+      },
+      "connectionsClosed": true,
+      "events": [
+        {
+          "t": 0,
+          "text": "Opening Alice first, with cross-tab BroadcastChannel disabled."
+        },
+        {
+          "t": 540,
+          "text": "Alice connected and document synced."
+        },
+        {
+          "t": 606,
+          "text": "Server acknowledged the shared note before Bob joins."
+        },
+        {
+          "t": 606,
+          "text": "Opening Bob second."
+        },
+        {
+          "t": 879,
+          "text": "Bob document synced; awareness observation clock started."
+        },
+        {
+          "t": 890,
+          "text": "Bob received the shared note independently of awareness."
+        },
+        {
+          "t": 944,
+          "text": "Bob first saw Alice (65 ms after document sync)."
+        },
+        {
+          "t": 952,
+          "text": "Server acknowledged Alice's initial awareness (client 272030091, clock 2)."
+        },
+        {
+          "t": 952,
+          "text": "Observing until 40000 ms after Bob's document sync without another Alice presence change."
+        },
+        {
+          "t": 40881,
+          "text": "Alice was visible to Bob by the end of the idle window."
+        },
+        {
+          "t": 40881,
+          "text": "Changing Alice activity from listening to transmitting on the same socket."
+        },
+        {
+          "t": 40937,
+          "text": "Server acknowledged Alice's changed awareness (client 272030091, clock 3)."
+        },
+        {
+          "t": 40948,
+          "text": "Bob received Alice’s actual presence change without reconnecting."
+        }
+      ],
+      "trial": 3
+    }
+  ]
+}

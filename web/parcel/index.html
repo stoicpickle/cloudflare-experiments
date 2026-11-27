@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f2e9" />
+    <title>Parcel retry lab • Dispatch desk</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./parcel.css" />
+    <script type="module" src="./parcel-view.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <strong>Dispatch desk</strong><a href="/">Presence experiment ↗</a>
+      </nav>
+      <header>
+        <h1>One approval.<br />How many parcels?</h1>
+        <p>
+          A fictional dispatch is recorded. Its first acknowledgement fails.
+          Watch what happens when a real Cloudflare Workflow tries again.
+        </p>
+      </header>
+      <section class="bench" aria-label="Dispatch experiment">
+        <div class="control">
+          <fieldset>
+            <legend>How should the receiver handle a retry?</legend>
+            <label
+              ><input type="radio" name="mode" value="plain" checked />Dispatch
+              again</label
+            >
+            <label
+              ><input type="radio" name="mode" value="keyed" />Reuse the
+              approval key</label
+            >
+          </fieldset>
+          <button type="button" id="approve">
+            Approve one parcel <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div class="receipt">
+          <div class="receipt-head">
+            <strong>Dispatch receipt</strong
+            ><span id="status" role="status">Ready to run</span>
+          </div>
+          <div class="counts">
+            <div><b id="approved">0</b><small>approved</small></div>
+            <div><b id="attempts">0</b><small>delivery attempts</small></div>
+            <div><b id="parcels">0</b><small>parcels recorded</small></div>
+          </div>
+          <ol id="attempt-log">
+            <li>Approve a parcel to open the live ledger.</li>
+          </ol>
+          <p id="outcome" aria-live="polite"></p>
+        </div>
+      </section>
+      <footer>
+        <span>Cloudflare Workflows · SQLite Durable Objects</span
+        ><a href="/demo.webm">Watch the 40-second demo</a
+        ><a href="/presence-lab-source.tar.gz" download>Download source code</a
+        ><a id="share" hidden>Link to this receipt (1 hour) ↗</a>
+      </footer>
+      <noscript>Enable JavaScript to run a dispatch.</noscript>
+    </main>
+  </body>
+</html>
