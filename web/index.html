@@ -17,7 +17,7 @@
         <section class="intro" aria-labelledby="page-title">
           <div class="intro-copy">
             <h1 id="page-title">Can Bob see Alice?</h1>
-            <p class="lede">A Cloudflare Durable Object can host a multiplayer lobby. Change when Alice announces she’s there, then check Bob’s screen. Can he read her note? Does he see her in the player list?</p>
+            <p class="lede">Alice is waiting in a game lobby. When Bob joins, can he tell his teammate is there without asking her to move? Compare what each player sees in a room hosted by a Cloudflare Durable Object.</p>
           </div>
           <div class="premise"><p>Presence Lab <span aria-hidden="true">/</span> Yjs awareness</p><p id="window-premise">A five-second quiet window.</p></div>
         </section>
@@ -27,8 +27,8 @@
             <fieldset class="order-selector">
               <legend>When does Alice announce her presence?</legend>
               <div class="order-options">
-                <label><input type="radio" name="order" value="before" checked /><span><strong>Before Bob joins</strong><small>The late-arrival test</small></span></label>
-                <label><input type="radio" name="order" value="after" /><span><strong>After Bob joins</strong><small>The control</small></span></label>
+                <label><input type="radio" name="order" value="before" checked /><span><strong>Before Bob joins</strong><small>Bob joins an idle teammate</small></span></label>
+                <label><input type="radio" name="order" value="after" /><span><strong>After Bob joins</strong><small>Bob is already in the room</small></span></label>
               </div>
             </fieldset>
             <button id="run-test" class="button primary" type="button"><i class="play-mark" aria-hidden="true"></i><span>Run live test</span></button>
@@ -62,11 +62,12 @@
 
         <section class="below-desk" aria-label="Experiment details">
           <aside class="reading-note">
-            <h2>Testing who shows up in a shared room</h2>
-            <p>A PartyKit developer reported that the last person to open a shared editor could read the document, yet the other people’s avatars were missing. In our three recorded Cloudflare runs where Alice announced herself before Bob joined, he saw her by the time his document synced. <a href="https://github.com/cloudflare/partykit/issues/420">Read the developer’s report</a> · <a href="/cloudflare-runs.json">Inspect the runs</a></p>
-            <p>Use the same test for a game lobby or collaborative editor you build. Leave one person idle, join as a second person, and check both the shared content and the list of people. Here, <strong>Copy run link</strong> lets a teammate inspect exactly what each client saw. <a href="https://github.com/stoicpickle/cloudflare-experiments/blob/main/src/experiment.js">See how the test works</a></p>
+            <h2>Before you release a lobby change</h2>
+            <p>Open your staging lobby in two browser profiles. In the first, leave a note and stay still. Join from the second. <strong>The newcomer should see the note and the waiting player’s name.</strong> If only the note appears, you’ve narrowed the bug to the player list. Capture both screens before anyone moves.</p>
+            <p><a href="/lobby-join-check.txt" download>Download the lobby join checklist (.txt)</a> · <a href="https://github.com/stoicpickle/cloudflare-experiments/blob/main/src/experiment.js">See how the test works</a></p>
             <div class="measurement-key"><span><i class="key-mark quiet" aria-hidden="true"></i>Quiet window</span><span><i class="key-mark active" aria-hidden="true"></i>Fresh state update</span></div>
             <details><summary>Method &amp; versions</summary><div class="method-content">
+              <p>A PartyKit developer reported missing avatars in a shared editor. In all three recorded Cloudflare trials with Alice already waiting, Bob saw her when his note loaded. Use <strong>Copy run link</strong> to share what each client saw in a particular demo run. <a href="https://github.com/cloudflare/partykit/issues/420">Original report</a> · <a href="/cloudflare-runs.json">Recorded trials</a></p>
               <p>Alice connects first. A Cloudflare Worker routes both players’ WebSocket connections to the same Durable Object. Inside that room, the Yjs awareness protocol carries their names. Each panel shows the list its own client sees.</p>
               <p id="window-method">We watch Bob’s roster for five seconds while Alice stays idle. Then Alice sends a fresh update so we can check that Bob still receives it.</p>
               <p id="environment">Version metadata will load with the recorded trace.</p>

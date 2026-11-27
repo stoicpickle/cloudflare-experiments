@@ -110,8 +110,8 @@ function show(run, source = "live") {
     : complete ? "Workflow complete" : "Workflow " + run.status;
   find("outcome").textContent = complete
     ? run.parcels === 1
-      ? "One approval produced one dispatch. The retry reused the original approval key."
-      : `One approval produced ${run.parcels} dispatches. The retry was treated as a new dispatch.`
+      ? "The packing list has one job. The warehouse recognized the retry and reused the dispatch it had already saved."
+      : `The packing list has ${run.parcels} jobs for one approval. Someone would need to catch the duplicate before both parcels shipped.`
     : failed
       ? `The workflow ${run.status}. This receipt shows the parcels recorded before it stopped.`
       : "The live workflow is running. Parcels appear only when the receiver records them.";

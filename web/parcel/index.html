@@ -16,15 +16,15 @@
     <main class="parcel-lab">
       <header class="parcel-intro">
         <h1>One approval.<br />How many parcels?</h1>
-        <p>Test how a Cloudflare Workflow can retry an order without shipping it twice. The warehouse records a fictional parcel, then returns an error. Compare the receipts to see what each retry setting does.</p>
+        <p>A warehouse takes your order, but its confirmation never arrives. When Cloudflare Workflows tries again, does the packing team get one job or two? Switch settings and count the jobs on each fictional order’s receipt.</p>
       </header>
       <section class="dispatch-counter" aria-label="Dispatch experiment">
         <div class="dispatch-control">
           <fieldset>
             <legend>When the workflow retries…</legend>
             <div class="mode-options">
-              <label><input type="radio" name="mode" value="plain" checked /><span>Dispatch again<small>Every attempt can create a parcel.</small></span></label>
-              <label><input type="radio" name="mode" value="keyed" /><span>Reuse the approval key<small>The receiver remembers this approval.</small></span></label>
+              <label><input type="radio" name="mode" value="plain" checked /><span>Dispatch again<small>Give the warehouse a new job each time.</small></span></label>
+              <label><input type="radio" name="mode" value="keyed" /><span>Reuse the approval key<small>Send the same order ID on both attempts.</small></span></label>
             </div>
           </fieldset>
           <button type="button" id="approve">Approve one parcel <span aria-hidden="true">↗</span></button>
@@ -55,9 +55,10 @@
         </aside>
       </section>
       <section class="dispatch-application" aria-labelledby="approval-heading">
-        <h2 id="approval-heading">Use one approval for every retry</h2>
-        <p>Say a person approves an order for an agent to place. Give that approval one ID and send it on every attempt. Here, the receiver stores the ID and the dispatch together in a Cloudflare Durable Object’s SQLite database. When the same approval comes back, the receiver can recognize the order it already filled.</p>
-        <p><a href="https://developers.cloudflare.com/workflows/build/rules-of-workflows/#ensure-apibinding-calls-are-idempotent">Cloudflare’s guidance on retrying an action</a> · <a href="https://github.com/stoicpickle/cloudflare-experiments/blob/33ebca4c9ad6ad6ad36f082747ac568818be84e7/src/parcel.js#L53-L60">See the receiver code</a></p>
+        <h2 id="approval-heading">Before you turn on automatic retries</h2>
+        <p>Try this in your order system’s staging environment. Save one packing job, make its confirmation fail, then retry the approved order. <strong>Two attempts should leave one job on the packing list.</strong> Approve a different order too. It should add a second job.</p>
+        <p>Cloudflare Workflows handles the retry. The warehouse decides whether to pack again. In this demo a Durable Object stores the approval ID with the dispatch, so the warehouse can look up the job it already accepted.</p>
+        <p><a href="/order-retry-check.txt" download>Download the order retry checklist (.txt)</a> · <a href="https://github.com/stoicpickle/cloudflare-experiments/blob/33ebca4c9ad6ad6ad36f082747ac568818be84e7/src/parcel.js#L53-L60">See the receiver code</a> · <a href="https://developers.cloudflare.com/workflows/build/rules-of-workflows/#ensure-apibinding-calls-are-idempotent">Cloudflare retry guidance</a></p>
       </section>
       <footer class="parcel-footer">
         <span>Cloudflare Workflows + SQLite Durable Objects</span>

@@ -10,6 +10,8 @@ You approve one fictional parcel. A Cloudflare Workflow sends the order to a rec
 
 **[Try the parcel experiment](https://presence-lab.russwonsley.workers.dev/parcel/)** · [Watch the 40-second demo](https://presence-lab.russwonsley.workers.dev/demo.webm) · [Inspect both receipts](web/public/cloudflare-parcel-runs.json)
 
+Before enabling retries on a warehouse integration, run the [order retry checklist](web/public/order-retry-check.txt) in staging. It checks that a failed confirmation leaves one packing job and a separate order still goes through. Before shipping a multiplayer lobby change, use the [lobby join checklist](web/public/lobby-join-check.txt) to check what a newcomer sees while a teammate stays idle.
+
 Both runs completed. In the keyed run, the Workflow sent the same `Idempotency-Key` on each attempt. A unique column in the receiver’s SQLite table let `INSERT OR IGNORE` skip the duplicate. [Workflow retry](https://github.com/stoicpickle/cloudflare-experiments/blob/33ebca4c9ad6ad6ad36f082747ac568818be84e7/src/parcel.js#L87-L95) · [Receiver write](https://github.com/stoicpickle/cloudflare-experiments/blob/33ebca4c9ad6ad6ad36f082747ac568818be84e7/src/parcel.js#L53-L60)
 
 ## Run locally

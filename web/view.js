@@ -169,10 +169,11 @@ function render(snapshot) {
   elements.kicker.textContent = hasIdle ? `${snapshot.order === 'before' ? 'Announced before Bob joined' : 'Announced after Bob joined'} · ${(snapshot.windowMs / 1000).toFixed(0)}-second quiet window` : 'Observation in progress';
   elements.symbol.textContent = hasIdle ? snapshot.idleSeen ? '✓' : '!' : '·';
   if (hasIdle) {
-    elements.heading.textContent = snapshot.idleSeen ? 'Bob saw Alice during the quiet window.' : 'Bob missed Alice while she stood still.';
-    const first = snapshot.firstSeenMs === null ? '' : ` First seen ${(snapshot.firstSeenMs / 1000).toFixed(3)}s after Bob’s document sync.`;
+    const success = snapshot.order === 'before' ? 'Bob could see his waiting teammate.' : 'Bob saw Alice when she announced herself.';
+    elements.heading.textContent = snapshot.idleSeen ? success : 'Alice was in the room, but Bob couldn’t see her name.';
+    const first = snapshot.firstSeenMs === 0 ? 'Her name was already visible when the shared note loaded.' : snapshot.firstSeenMs === null ? '' : `Her name appeared ${snapshot.firstSeenMs} ms after the shared note loaded.`;
     const recovery = snapshot.afterChangeSeen === true ? ' A fresh activity update reached Bob on the same connection.' : snapshot.afterChangeSeen === false ? ' A fresh activity update also failed to reach Bob within two seconds.' : ' Checking whether a fresh activity update reaches Bob…';
-    elements.detail.textContent = (snapshot.idleSeen ? first.trimStart() : 'Alice was absent from Bob’s roster for the full window.') + recovery;
+    elements.detail.textContent = (snapshot.idleSeen ? first : 'Her name was missing for the whole observation window.') + recovery;
     if (source.kind === 'baseline') {
       const peers = baseline.runs.filter(run => run.order === snapshot.order);
       const seen = peers.filter(run => run.idleSeen).length;

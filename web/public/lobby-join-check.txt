@@ -1,0 +1,20 @@
+Lobby join check
+
+Use this before shipping a change to a lobby or shared editor. Open a staging
+room in two separate browser profiles so the clients connect independently.
+
+1. Join as Alice in the first profile. Add a shared note and wait until it
+   saves. Leave Alice idle.
+2. Join as Bob in the second profile. When the note appears, record who Bob
+   can see. Check Alice's player list too. Leave both windows open.
+3. Pass when Bob can read the note and see Alice without Alice moving or
+   refreshing, and Alice can see Bob. Record any delay against your app's
+   expected join time.
+4. If Alice is missing from Bob's list, capture both views. Then have Alice
+   change her activity once. Record whether that update makes her appear.
+
+Attach the two player lists, note visibility, timing and app version to your
+release ticket. Use fictional names and notes when sharing screenshots.
+
+Compare both announcement timings on Cloudflare and share a captured run
+https://presence-lab.russwonsley.workers.dev/

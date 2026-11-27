@@ -1,0 +1,19 @@
+Order retry check
+
+Use this before enabling automatic retries on an order-to-warehouse integration.
+Run it in staging with a test receiver and fictional orders.
+
+1. Approve order A. At the receiver, save its packing job and then return
+   HTTP 503 on that first attempt, as if its confirmation failed.
+2. Let the workflow retry. Capture the approval ID on both requests.
+3. Inspect the packing list at the receiver. Expect two attempts with the
+   same approval ID and exactly one packing job for A.
+4. Approve a different order, B. Expect a new approval ID and one job for B.
+   A should still have just one job.
+
+If A has two jobs, inspect how the receiver stores and checks the approval ID.
+If B has no job, check whether distinct approvals were assigned the same ID.
+Attach the test IDs, responses and final job counts to your release ticket.
+
+Compare the two retry settings in the demo
+https://presence-lab.russwonsley.workers.dev/parcel/

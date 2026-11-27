@@ -5,3 +5,9 @@ dist/
 .env*
 playwright-report/
 test-results/
+evidence/
+*.har
+*.pem
+*.key
+*.p12
+*.pfx
