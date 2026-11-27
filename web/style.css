@@ -28,7 +28,7 @@ body { margin: 0; background: var(--night); color: var(--ink); }
 .intro { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem 2rem; padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) 1.8rem; }
 .intro-copy { display: flex; align-items: end; flex-wrap: wrap; gap: .8rem clamp(1.5rem, .5rem + 3vw, 4rem); }
 h1 { font-family: var(--lab-display, sans-serif); font-size: var(--title-size); font-weight: 600; line-height: .96; letter-spacing: -.025em; text-wrap: balance; }
-.lede { color: var(--muted); font-size: clamp(.82rem, .7rem + .25vw, 1rem); line-height: 1.6; padding-block-end: .2rem; }
+.lede { max-inline-size: 42ch; color: var(--muted); font-size: clamp(.82rem, .7rem + .25vw, 1rem); line-height: 1.6; padding-block-end: .2rem; }
 .premise { font-family: var(--lab-mono, monospace); color: var(--muted); font-size: .6875rem; line-height: 1.9; }
 .premise p:first-child { color: var(--ink); }
 .premise p span { color: var(--rule); padding-inline: .35rem; }
@@ -156,8 +156,7 @@ h1 { font-family: var(--lab-display, sans-serif); font-size: var(--title-size); 
 @media (width < 36rem) {
   .intro { padding-block: 1.3rem 1.1rem; gap: .65rem; }
   .intro-copy { gap: .65rem; }
-  .lede { font-size: .75rem; line-height: 1.5; }
-  .wide-break { display: none; }
+  .lede { font-size: .8125rem; line-height: 1.5; }
   .premise { display: none; }
   .experiment-controls { gap: .7rem; padding-block: .8rem; }
   .order-selector { flex-basis: 100%; display: grid; gap: .55rem; }

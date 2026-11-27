@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#121019" />
-    <meta name="description" content="Two clients, one co-op room. Measure what a late arrival can actually see with Cloudflare Yjs awareness." />
+    <meta name="description" content="A Cloudflare Durable Object hosts a room for two players. Watch what Bob’s client sees when he joins a room where Alice is already present." />
     <title>Can Bob see Alice? · Presence Lab</title>
     <link rel="stylesheet" href="./lab.css" />
     <link rel="stylesheet" href="./style.css" />
@@ -17,7 +17,7 @@
         <section class="intro" aria-labelledby="page-title">
           <div class="intro-copy">
             <h1 id="page-title">Can Bob see Alice?</h1>
-            <p class="lede">Alice is already in the room. Bob joins later.<br class="wide-break" /> Watch what each client actually sees.</p>
+            <p class="lede">A Cloudflare Durable Object hosts the room and relays player updates. When Bob joins, watch for Alice’s name before she sends another update.</p>
           </div>
           <div class="premise"><p>Presence Lab <span aria-hidden="true">/</span> Yjs awareness</p><p id="window-premise">A five-second quiet window.</p></div>
         </section>
@@ -61,7 +61,7 @@
         </section>
 
         <section class="below-desk" aria-label="Experiment details">
-          <aside class="reading-note"><h2>What are we looking for?</h2><p>A late arrival should know who is already in the room, even when those players are standing still.</p><p id="window-method">We watch Bob’s roster for five seconds without changing Alice’s state. Then Alice makes a fresh update, so we can distinguish a missed initial presence from an ongoing connection problem.</p><div class="measurement-key"><span><i class="key-mark quiet" aria-hidden="true"></i>Quiet window</span><span><i class="key-mark active" aria-hidden="true"></i>Fresh state update</span></div><details><summary>Method &amp; versions</summary><div class="method-content"><p>Alice always connects first. Both clients share a fresh room for each live test. Rosters and timings come from client observations; a shared link is a captured trace, not a new connection.</p><p id="environment">Version metadata will load with the recorded trace.</p><p><a href="https://developers.cloudflare.com/durable-objects/">Cloudflare Durable Objects</a><br /><a href="https://docs.yjs.dev/api/about-awareness">Yjs awareness protocol</a></p></div></details></aside>
+          <aside class="reading-note"><h2>What are we looking for?</h2><p>A late arrival should know who is already in the room, even when those players are standing still.</p><p id="window-method">We watch Bob’s roster for five seconds without changing Alice’s state. Then Alice makes a fresh update, so we can distinguish a missed initial presence from an ongoing connection problem.</p><div class="measurement-key"><span><i class="key-mark quiet" aria-hidden="true"></i>Quiet window</span><span><i class="key-mark active" aria-hidden="true"></i>Fresh state update</span></div><details><summary>Method &amp; versions</summary><div class="method-content"><p>Alice connects first. A Cloudflare Worker routes both players’ WebSocket connections to the same Durable Object. Inside that room, the Yjs awareness protocol carries their names. Each panel shows the list its own client sees. A shared link replays a recorded run.</p><p id="environment">Version metadata will load with the recorded trace.</p><p><a href="https://developers.cloudflare.com/durable-objects/">Cloudflare Durable Objects</a><br /><a href="https://docs.yjs.dev/api/about-awareness">Yjs awareness protocol</a></p></div></details></aside>
         </section>
       </main>
       <footer class="page-footer"><a href="/parcel/">Parcel retry experiment</a><a href="/demo.webm">Watch the 40-second demo</a><a href="/cloudflare-runs.json">Cloudflare measurements</a><a href="https://github.com/stoicpickle/cloudflare-experiments">Source on GitHub</a><a href="/presence-lab-source.tar.gz" download>Download source code</a><p id="room-id">No room opened</p><a href="https://github.com/cloudflare/partykit/issues/420">Original developer report</a></footer>

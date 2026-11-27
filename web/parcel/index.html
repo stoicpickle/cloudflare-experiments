@@ -16,7 +16,7 @@
     <main class="parcel-lab">
       <header class="parcel-intro">
         <h1>One approval.<br />How many parcels?</h1>
-        <p>The receiver records a fictional dispatch, then its acknowledgement fails. A real Cloudflare Workflow retries. Does a second parcel leave the counter?</p>
+        <p>You approve one fictional parcel. The receiver records the dispatch, then returns an error on purpose. Cloudflare Workflows sends the same approval again.</p>
       </header>
       <section class="dispatch-counter" aria-label="Dispatch experiment">
         <div class="dispatch-control">
@@ -28,7 +28,7 @@
             </div>
           </fieldset>
           <button type="button" id="approve">Approve one parcel <span aria-hidden="true">↗</span></button>
-          <p class="control-note">Runs a real Workflow. All parcels are fictional.</p>
+          <p class="control-note">A Cloudflare Durable Object keeps the dispatch ledger. When both attempts carry the same approval key, it counts the parcel once.</p>
         </div>
         <div class="dispatch-workspace">
           <div class="dispatch-result">
