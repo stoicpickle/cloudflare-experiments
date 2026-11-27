@@ -1,12 +1,16 @@
-# Presence Lab
+# One approval. Two attempts. How many parcels?
 
-Two small experiments you can run on Cloudflare. The home page measures whether two people in the same Yjs room see each other. The parcel desk at `/parcel/` measures how many downstream effects a successful Workflow leaves after an acknowledgement failure.
+You approve one fictional parcel. A Cloudflare Workflow sends the order to a receiver, which records the dispatch and then deliberately returns HTTP 503. The Workflow retries. What ends up in the dispatch ledger depends on how the receiver handles that second attempt.
 
-## Observed results
+| What the deployed Workflow recorded | Dispatch again | Reuse the approval key |
+| --- | ---: | ---: |
+| Approvals | 1 | 1 |
+| Delivery attempts | 2 | 2 |
+| Parcels recorded | **2** | **1** |
 
-On November 26, 2026 (Pacific time), three local Chrome trials and three Chrome trials against the deployed Worker put Alice's announcement before Bob's join. All six already showed Alice when Bob's document synced. With Alice announcing after Bob's join, the three local trials showed her 5–20 ms after document sync and the three hosted trials showed her 50–65 ms afterward. Each run observed a full 40-second idle window and confirmed delivery of a fresh presence change. All six client pairs in the deployed series closed cleanly. These measurements come from one browser installation and its network path. The original reporter's result did not reproduce here.
+**[Try the parcel experiment](https://presence-lab.russwonsley.workers.dev/parcel/)** · [Watch the 40-second demo](https://presence-lab.russwonsley.workers.dev/demo.webm) · [Inspect both receipts](web/public/cloudflare-parcel-runs.json)
 
-On the deployed Workflow, each mode received one fictional approval, made two attempts and completed. The plain receiver recorded two parcels. The keyed receiver recorded one. The first attempt in each mode committed and then returned a deliberately injected 503. [Presence captures](https://presence-lab.russwonsley.workers.dev/cloudflare-runs.json) · [Saved dispatch receipts](https://presence-lab.russwonsley.workers.dev/cloudflare-parcel-runs.json) · [40-second demonstration](https://presence-lab.russwonsley.workers.dev/demo.webm)
+Both runs completed. In the keyed run, the Workflow sent the same `Idempotency-Key` on each attempt. A unique column in the receiver’s SQLite table let `INSERT OR IGNORE` skip the duplicate. [Workflow retry](https://github.com/stoicpickle/cloudflare-experiments/blob/33ebca4c9ad6ad6ad36f082747ac568818be84e7/src/parcel.js#L87-L95) · [Receiver write](https://github.com/stoicpickle/cloudflare-experiments/blob/33ebca4c9ad6ad6ad36f082747ac568818be84e7/src/parcel.js#L53-L60)
 
 ## Run locally
 
@@ -18,6 +22,8 @@ Use Node 24, npm and tar. Install with `npm ci`.
 - `npm run deploy` deploys the Worker, SQLite Durable Objects and Workflow described in `wrangler.jsonc` to your selected Cloudflare account. For a separate installation, choose unused Worker and Workflow names first.
 
 ## Presence experiment
+
+Can a late arrival see someone already standing still in a Yjs room? In three local Chrome trials and three against the deployed Worker, Bob could already see Alice when his document synced. When Alice announced herself *after* Bob joined, he saw her 5–20 ms after sync locally and 50–65 ms after sync on Cloudflare. We observed each room for 40 seconds and confirmed a fresh update arrived afterward. The missing-player report did not reproduce on this Chrome installation and network path on November 26, 2026. [Try the presence experiment](https://presence-lab.russwonsley.workers.dev/) · [Inspect the six deployed traces](web/public/cloudflare-runs.json)
 
 Alice always joins first and creates the shared note. In one trial she announces her name and waits for the server's echo before Bob joins. In the control she announces it after Bob synchronizes. Each participant has its own Y.Doc and WebSocket. Cross-tab broadcast is disabled. The observer counts named participants and records milliseconds from Bob's first document-sync event until he sees Alice. Zero means she was already visible by the time of sync. The recording freezes the views at the end of the idle interval, then Alice changes her activity on the same connection as a positive control. The result includes both observations.
 
